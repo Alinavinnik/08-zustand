@@ -17,7 +17,19 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Notebook",
-  description: "Notebook webside ",
+  description: "Create, organize, and manage your notes",
+  openGraph: {
+    title: "Notebook",
+    description: "Create, organize, and manage your notes with ease",
+    images: [
+      {
+        url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Notebook",
+      },
+    ],
+  },
 };
 
 interface RootLayoutProps {
