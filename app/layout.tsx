@@ -20,7 +20,8 @@ export const metadata: Metadata = {
   description: "Create, organize, and manage your notes",
   openGraph: {
     title: "Notebook",
-    description: "Create, organize, and manage your notes with ease",
+    description: "Create, organize, and manage your notes",
+    url: "https://notehub.com/",
     images: [
       {
         url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",

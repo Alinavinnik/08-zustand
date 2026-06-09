@@ -5,9 +5,35 @@ import {
   dehydrate,
 } from "@tanstack/react-query";
 import NoteDetailsClient from "./NoteDetails.client";
+import { Metadata } from "next";
 
 interface NoteDetailsProps {
   params: Promise<{ id: string }>;
+}
+
+export async function generateMetadata({
+  params,
+}: NoteDetailsProps): Promise<Metadata> {
+  const { id } = await params;
+  const response = await fetchNoteById(id);
+
+  return {
+    title: `${response.title}`,
+    description: ` ${response.content}`,
+    openGraph: {
+      title: `${response.title}`,
+      description: ` ${response.content}`,
+      url: "https://notehub.com/",
+      images: [
+        {
+          url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
+          width: 1200,
+          height: 630,
+          alt: `${response.title}`,
+        },
+      ],
+    },
+  };
 }
 
 async function NoteDetails({ params }: NoteDetailsProps) {

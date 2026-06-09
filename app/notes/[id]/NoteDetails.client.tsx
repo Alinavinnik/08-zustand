@@ -14,12 +14,14 @@ function NoteDetailsClient() {
     enabled: !!id,
   });
 
-  if (isLoading) {
-    return <p>Loading, please wait...</p>;
+  {
+    isLoading && <p>Loading, please wait...</p>;
   }
-  if (isError) {
-    return <p>Something went wrong.</p>;
+
+  {
+    isError && <p>Something went wrong.</p>;
   }
+
   return (
     data && (
       <div className={css.container}>
