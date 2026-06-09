@@ -13,6 +13,7 @@ import { useDebouncedCallback } from "use-debounce";
 import SearchBox from "@/components/SearchBox/SearchBox";
 import Modal from "@/components/Modal/Modal";
 import NoteList from "@/components/NoteList/NoteList";
+import Link from "next/link";
 
 interface NotesProps {
   tag: string;
@@ -21,10 +22,7 @@ interface NotesProps {
 export default function Notes({ tag }: NotesProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [page, setPage] = useState(1);
-  const [isOpenModal, setIsOpenModal] = useState(false);
 
-  const openModal = () => setIsOpenModal(true);
-  const closeModal = () => setIsOpenModal(false);
   const validTag = tag === "all" ? undefined : tag;
   //Search note
   const { data, isError, isLoading } = useQuery({
@@ -51,15 +49,9 @@ export default function Notes({ tag }: NotesProps) {
             onPageChange={setPage}
           />
         )}
-        <button className={css.button} onClick={openModal}>
+        <Link href={"/notes/action/create"} className={css.button}>
           Create note +
-        </button>
-
-        {isOpenModal && (
-          <Modal onClose={closeModal}>
-            <NoteForm closeModal={closeModal} />
-          </Modal>
-        )}
+        </Link>
       </header>
       {isError && (
         <p style={{ color: "#f61515" }}>
