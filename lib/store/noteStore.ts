@@ -23,7 +23,7 @@ export const useStore = create<storeDraft>()(
     }),
     {
       name: "notesDraft",
-      partialize: (storeDraft) => ({ context: storeDraft.draft }),
+      partialize: (storeDraft) => ({ draft: storeDraft.draft }),
     },
   ),
 );
