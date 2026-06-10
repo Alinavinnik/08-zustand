@@ -17,6 +17,7 @@ export default function NoteForm() {
     mutationFn: (createdNote: NewNote) => createNote(createdNote),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["notes"] });
+      clearDraft();
       router.push("/notes/filter/all");
     },
   });
@@ -33,7 +34,6 @@ export default function NoteForm() {
       tag: formData.get("tag") as TypeTag,
     };
     mutation.mutate(noteData);
-    clearDraft();
   };
 
   const handleChange = (

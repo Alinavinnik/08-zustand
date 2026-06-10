@@ -48,7 +48,7 @@ interface RootLayoutProps {
 export default function RootLayout({ children, modal }: RootLayoutProps) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body>
+      <body className={roboto.variable}>
         <TanStackProvider>
           <Header />
           {children}

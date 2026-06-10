@@ -23,7 +23,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${response.title}`,
       description: ` ${response.content}`,
-      url: "https://08-zustand-nine-psi.vercel.app/notes/filter/",
+      url: `https://08-zustand-nine-psi.vercel.app/notes/filter/${id}`,
       images: [
         {
           url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",

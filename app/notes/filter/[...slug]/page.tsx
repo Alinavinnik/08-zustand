@@ -16,20 +16,20 @@ export async function generateMetadata({
   params,
 }: NotesPageProps): Promise<Metadata> {
   const { slug } = await params;
-
+  const tagName = slug[0];
   return {
-    title: `${slug}`,
-    description: `View all notes tagged with ${slug}.`,
+    title: `${tagName}`,
+    description: `View all notes tagged with ${tagName}.`,
     openGraph: {
-      title: `${slug}`,
-      description: `View all notes tagged with ${slug}.`,
-      url: "https://08-zustand-nine-psi.vercel.app/notes/filter/",
+      title: `${tagName}`,
+      description: `View all notes tagged with ${tagName}.`,
+      url: `https://08-zustand-nine-psi.vercel.app/notes/filter/${tagName}`,
       images: [
         {
           url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
           width: 1200,
           height: 630,
-          alt: `${slug}`,
+          alt: `${tagName}`,
         },
       ],
     },
