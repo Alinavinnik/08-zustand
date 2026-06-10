@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Notebook",
     description: "Create, organize, and manage your notes",
-    url: "https://notehub.com/",
+    url: "https://08-zustand-nine-psi.vercel.app/",
     images: [
       {
         url: "https://ac.goit.global/fullstack/react/notehub-og-meta.jpg",
